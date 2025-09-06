@@ -1,13 +1,23 @@
 import { AppContext } from '../context/context';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useInitialValues } from './initalContextValues';
+
+const SERVER_URL = "http://localhost:3000/todos";
 
 export const App = () => {
     const initialValues = useInitialValues();
-    console.log(initialValues);
+    const { data, functions } = initialValues;
+
+    useEffect(() => {
+        functions.setTodos(SERVER_URL);
+    }, []);
+
+    useEffect(() => {
+        console.log(data);
+    }, [data.todos]);
 
     return (
-        <AppContext>
+        <AppContext value={initialValues}>
 
         </AppContext>
     )
