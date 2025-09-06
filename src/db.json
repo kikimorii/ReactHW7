@@ -1,0 +1,19 @@
+{
+  "todos": [
+    {
+      "title": "1",
+      "completed": true,
+      "id": 1
+    },
+    {
+      "title": "Мяу",
+      "completed": true,
+      "id": 2
+    },
+    {
+      "title": "0",
+      "completed": false,
+      "id": 3
+    }
+  ]
+}
