@@ -1,5 +1,5 @@
 import { AppContext } from '../context/context';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useInitialValues } from './initalContextValues';
 
 const SERVER_URL = "http://localhost:3000/todos";
@@ -18,7 +18,7 @@ export const App = () => {
 
     return (
         <AppContext value={initialValues}>
-
+            
         </AppContext>
     )
 };
