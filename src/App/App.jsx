@@ -1,8 +1,8 @@
-import { AppContext } from '../context/context';
+import { AppContext } from '../context';
 import { useEffect } from 'react';
-import { useInitialValues } from './initalContextValues';
-
-const SERVER_URL = "http://localhost:3000/todos";
+import { useInitialValues } from '../hooks/useInitialValues';
+import { TodoList } from '../components/todoList';
+import { SERVER_URL } from '../utils';
 
 export const App = () => {
     const initialValues = useInitialValues();
@@ -12,13 +12,9 @@ export const App = () => {
         functions.setTodos(SERVER_URL);
     }, []);
 
-    useEffect(() => {
-        console.log(data);
-    }, [data.todos]);
-
     return (
         <AppContext value={initialValues}>
-            
+            <TodoList />
         </AppContext>
     )
 };
