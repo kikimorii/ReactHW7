@@ -24,8 +24,7 @@ export const useInitialValues = () => {
             },
             body: JSON.stringify(data)
         });
-        const newTodo = await response.json();
-        setInitialData(prev => ({ ...prev, todos: [...prev.todos, newTodo] }));
+        setInitialData(prev => ({ ...prev, todos: [...prev.todos, data] }));
     };
 
     const deleteTodo = async (url, id) => {
