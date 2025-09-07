@@ -5,6 +5,7 @@ import { TodoList } from '../components/todoList';
 import { NewTodoItem } from '../components/newTodoItem';
 import { Search } from '../components/search';
 import { SERVER_URL } from '../utils';
+import styles from './App.module.scss';
 
 export const App = () => {
     const initialValues = useInitialValues();
@@ -16,9 +17,11 @@ export const App = () => {
 
     return (
         <AppContext value={initialValues}>
-            <Search />
-            <NewTodoItem />
-            <TodoList />
+            <div className={styles.app}>
+                <Search />
+                <NewTodoItem />
+                <TodoList />
+            </div>
         </AppContext>
     )
 };

@@ -1,6 +1,8 @@
+import styles from './resetButton.module.scss'
+
 const ResetButton = ({ handleClick }) => {
     return (
-        <button onClick={handleClick} type="button">
+        <button className={styles.button} onClick={handleClick} type="button">
             Сбросить
         </button>
     )

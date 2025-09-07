@@ -1,7 +1,9 @@
-const FilterButton = ({handleClick}) => {
+import styles from './filterButton.module.scss'
+
+const FilterButton = ({handleClick, children}) => {
     return (
-        <button type="button" onClick={handleClick}>
-            Сортировать
+        <button className={styles.button} type="button" onClick={handleClick}>
+            {children}
         </button>
     )
 }
