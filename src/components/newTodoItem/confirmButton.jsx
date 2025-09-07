@@ -1,6 +1,8 @@
+import styles from './confirmButton.module.scss';
+
 const ConfirmButton = ({ handleClick, isDisable }) => {
     return (
-        <button onClick={handleClick} type="button" disabled={isDisable}>
+        <button className={styles.button} onClick={handleClick} type="button" disabled={isDisable}>
             Добавить
         </button>
     )

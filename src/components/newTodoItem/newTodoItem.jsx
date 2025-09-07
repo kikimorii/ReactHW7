@@ -3,13 +3,14 @@ import { useState } from 'react';
 import { AppContext } from '../../context';
 import { useContext } from 'react';
 import { SERVER_URL } from '../../utils';
+import styles from './newTodoItem.module.scss';
 
 const NewTodoItem = () => {
     const [inputValue, setInputValue] = useState("");
     const { functions } = useContext(AppContext);
     const { setNewTodo } = functions;
     return (
-        <>
+        <form className={styles.form}>
             <Input inputValue={inputValue} setInputValue={setInputValue} />
             {inputValue !== "" ? <ResetButton handleClick={() => setInputValue("")} /> : ""}
             <ConfirmButton
@@ -20,7 +21,7 @@ const NewTodoItem = () => {
                 })}
                 isDisable={!inputValue}
             />
-        </>
+        </form>
     )
 };
 
