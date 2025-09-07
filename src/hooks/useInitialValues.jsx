@@ -17,7 +17,7 @@ export const useInitialValues = () => {
     };
 
     const setNewTodo = async (url, data) => {
-        const response = fetch(url, {
+        fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -57,14 +57,32 @@ export const useInitialValues = () => {
         setInitialData(prev => ({ ...prev, options: { ...prev.options, isChangedTodos: value } }));
     };
 
+    const getFilteredTodos = (url, isSorted, searchPhrase = '') => {
+        const params = new URLSearchParams();
+
+        const trimmed = searchPhrase.trim();
+        if (trimmed) {
+            params.set("title_like", trimmed);
+        }
+
+        if (isSorted) {
+            params.set("_sort", "title");
+            params.set("_order", "asc");
+        }
+
+        const queryString = params.toString();
+        setTodos(queryString ? `${url}?${queryString}` : url);
+    }
+
     const contextFunctions = {
-        setTodos: setTodos, // установка полностью нового todoList'а, например при запросе с сервера
-        setNewTodo: setNewTodo, // добавление нового todoItem'а
-        deleteTodo: deleteTodo, // удаление определённого todoItem'а
-        updateTodo: updateTodo, // изменение todoItem'а
-        setSearchPhrase: setSearchPhrase, // установка поисковой фразы
-        setIsSorted: setIsSorted, // изменение параметра сортировки
-        setIsChangedTodos: setIsChangedTodos, // менялся ли лист, установка нового параметра
+        setTodos, // установка полностью нового todoList'а, например при запросе с сервера
+        setNewTodo, // добавление нового todoItem'а
+        deleteTodo, // удаление определённого todoItem'а
+        updateTodo, // изменение todoItem'а
+        setSearchPhrase, // установка поисковой фразы
+        setIsSorted, // изменение параметра сортировки
+        setIsChangedTodos, // менялся ли лист, установка нового параметра
+        getFilteredTodos, // возвращаем отсортированный список
     };
 
     return {
