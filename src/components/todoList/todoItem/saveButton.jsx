@@ -1,6 +1,8 @@
+import styles from './saveButton.module.scss';
+
 const SaveButton = ({handleClick}) => {
     return (
-        <button onClick={handleClick} type="button">
+        <button className={styles.button} onClick={handleClick} type="button">
             Сохранить
         </button>
     )

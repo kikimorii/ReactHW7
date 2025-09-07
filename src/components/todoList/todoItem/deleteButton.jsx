@@ -1,6 +1,8 @@
+import styles from './deleteButton.module.scss';
+
 const DeleteButton = ({handleClick}) => {
     return (
-        <button type="button" onClick={handleClick}>
+        <button className={styles.button} type="button" onClick={handleClick}>
             Удалить
         </button>
     )

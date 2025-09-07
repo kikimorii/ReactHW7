@@ -7,6 +7,7 @@ const Input = ({ inputValue, setInputValue }) => {
             type="text"
             value={inputValue}
             onChange={({ target }) => setInputValue(target.value)}
+            placeholder='Текст для поиска'
         />
     )
 }

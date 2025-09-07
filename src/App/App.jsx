@@ -9,7 +9,7 @@ import styles from './App.module.scss';
 
 export const App = () => {
     const initialValues = useInitialValues();
-    const { data, functions } = initialValues;
+    const { functions } = initialValues;
 
     useEffect(() => {
         functions.setTodos(SERVER_URL);

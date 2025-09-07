@@ -13,7 +13,7 @@ export const useInitialValues = () => {
     const setTodos = async (url) => {
         const response = await fetch(url);
         const loadedData = await response.json();
-        setInitialData(prev => ({ ...prev, todos: loadedData }));
+        setInitialData(prev => ({ ...prev, todos: loadedData}));
     };
 
     const setNewTodo = async (url, data) => {

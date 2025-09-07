@@ -10,18 +10,21 @@ const NewTodoItem = () => {
     const { functions } = useContext(AppContext);
     const { setNewTodo } = functions;
     return (
-        <form className={styles.form}>
+        <div className={styles.form}>
             <Input inputValue={inputValue} setInputValue={setInputValue} />
             {inputValue !== "" ? <ResetButton handleClick={() => setInputValue("")} /> : ""}
             <ConfirmButton
-                handleClick={() => setNewTodo(SERVER_URL, {
-                    id: Date.now(),
-                    title: inputValue,
-                    completed: false,
-                })}
+                handleClick={() => {
+                    setNewTodo(SERVER_URL, {
+                        id: Date.now(),
+                        title: inputValue,
+                        completed: false,
+                    });
+                    setInputValue("");
+                }}
                 isDisable={!inputValue}
             />
-        </form>
+        </div>
     )
 };
 

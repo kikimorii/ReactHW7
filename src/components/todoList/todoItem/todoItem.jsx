@@ -3,6 +3,7 @@ import { useContext, useState } from 'react';
 import { handleResetInputValue } from '../../../utils';
 import { AppContext } from '../../../context';
 import { SERVER_URL } from '../../../utils';
+import styles from './todoItem.module.scss';
 
 
 const TodoItem = ({ id, title, completed }) => {
@@ -11,7 +12,7 @@ const TodoItem = ({ id, title, completed }) => {
     const { functions } = useContext(AppContext);
 
     return (
-        <>
+        <li className={styles.item}>
             <input
                 type="checkbox"
                 checked={checkboxValue}
@@ -30,7 +31,7 @@ const TodoItem = ({ id, title, completed }) => {
                     else functions.updateTodo(SERVER_URL, id, { completed: checkboxValue, title: inputValue })
                 }} /> : ""}
             <DeleteButton handleClick={() => functions.deleteTodo(SERVER_URL, id)} />
-        </>
+        </li>
     )
 };
 
